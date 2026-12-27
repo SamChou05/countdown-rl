@@ -109,3 +109,18 @@ Did validation accuracy move in the same direction? The pilot generated 2,400
 answers per GRPO stage and the variant generated 1,200. This comparison fixes
 prompt count and changes the generation budget. One seed gives you a hypothesis
 to test next.
+
+<details>
+<summary>Compare your measurements with the local reference run</summary>
+
+On the M2 Max, the fresh four-attempt run had **54 of 300** groups with a
+nonzero final gradient. The eight-attempt run had **76 of 300**. GRPO-only
+validation accuracy was 13.3% and 14.5% respectively. These are single-seed
+measurements. The difference is too small to choose a group size confidently.
+
+Why were there 54 useful groups in the new run but only 45 in the first-four
+replay? The replay holds every answer fixed. The new run draws tokens from an
+evolving policy. Changing the batch shape can also change which random draws
+reach each response.
+
+</details>
