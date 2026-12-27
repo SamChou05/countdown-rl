@@ -112,7 +112,7 @@ The explorer also works with just a pilot run. Replace `runs/main/seed-*/` with 
 
 - [Match the extra prompts](docs/results/continued.md) by running another epoch of supervised training.
 - [Change the target](docs/results/targets.md) while keeping the numbers in place.
-- [Mix puzzle lengths](docs/mixture.md) to see when the model gets useful rewards. The [observed counts](docs/results/mixture.md) show how often an update was possible.
+- [Mix puzzle lengths](docs/mixture.md) to see when the model gets useful rewards. The [observed counts](docs/results/mixture.md) show how often an update was possible. On [850 fresh four-number puzzles](docs/results/holdout.md), mixed SFT scored 2.07% and adding mixed GRPO raised that to 4.16%.
 - [Change the sampling temperature](docs/sampling.md) and compare [how many distinct answers](docs/results/sampling.md) each model generated.
 
 The [replication commands](docs/experiment.md#replication-commands) cover the extra supervised epoch, target changes, and evidence export.

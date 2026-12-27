@@ -50,6 +50,16 @@ After noticing the drop on four-number puzzles, we [replaced 300 of 1,500 traini
 
 The two branches that used four numbers in GRPO attempted exactly the same puzzles. With demonstrations of triples only, **5 of 1,500** four-number groups had mixed rewards. With longer demonstrations too, **255 of 1,500** did. The difference matters because the optimizer skips groups that score all zeros or all ones. In this experiment, the examples helped the model attempt the right kind of expression often enough to receive useful feedback. Arithmetic accuracy remained low.
 
+## Did that finding hold up on new puzzles?
+
+We froze the four mixed-length recipes and scored [850 previously unused four-number puzzles](holdout.md). These puzzles were excluded from development and the earlier 150-puzzle comparison. Each seed answered four times per puzzle. The [predefined contrast](../mixture.md#check-on-fresh-puzzles) added mixed GRPO to the mixed SFT model.
+
+- **Mixed SFT** reached 2.07% accuracy (352/17,000 draws).
+- **Mixed SFT → mixed GRPO** reached 4.16% (708/17,000), a gain of 2.1 points with a 95% paired interval from +1.5 to +2.7 points. It solved 10.12% of groups in four tries.
+- **Triple-only SFT → mixed GRPO** reached 0.12% (21/17,000). Giving the model four-number examples during the supervised stage made a large difference to validity.
+
+Four-number performance stayed low even under the best recipe in this check. Training used the same length as the new puzzles, so the gain shows generalization to fresh combinations at a familiar length.
+
 ## Can more varied sampling recover coverage?
 
 In a [separate decoding experiment](sampling.md), the original SFT and SFT → GRPO adapters each generated 16 fresh draws per test puzzle at each of four temperatures. At temperature 1 the SFT model averaged **9.02 distinct valid expressions** per 16 draws, versus **3.29** for SFT → GRPO. We counted strings after removing whitespace, so equivalent arithmetic can count as different.
