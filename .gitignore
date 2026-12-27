@@ -1,0 +1,16 @@
+.venv/
+.env*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+runs/
+models/
+.cache/
+*.safetensors
+*.npz
+*.ckpt
+*.log
+*.jsonl

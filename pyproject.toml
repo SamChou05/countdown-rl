@@ -1,0 +1,21 @@
+[project]
+name = "countdown-rl"
+version = "0.1.0"
+description = "Hands-on SFT and GRPO for arithmetic puzzles on Apple Silicon"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "mlx>=0.29",
+  "mlx-lm>=0.29",
+  "huggingface-hub>=0.34",
+  "numpy>=2.2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
