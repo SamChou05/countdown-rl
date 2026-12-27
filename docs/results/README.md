@@ -2,13 +2,13 @@
 
 After supervised fine-tuning (SFT), adding GRPO gave **197 more correct answers** across 3,000 three-number attempts. It also left **64 more groups with no correct answer**. Each group consists of four attempts on one puzzle by one training seed.
 
-This matters when choosing how to use the model. At the default temperature, SFT → GRPO scored best if we drew one answer at random. If we could draw four and keep any answer the verifier accepted, SFT alone solved the most groups.
+This matters when choosing how to use the model. Among the four main models at temperature 1, SFT → GRPO scored best if we drew one answer at random. If we could draw four and keep any answer the verifier accepted, SFT alone solved the most groups. An additional supervised epoch did even better on that second measure.
 
 ![Grouped results for four tries at each test puzzle](outcomes.svg)
 
 ## Main comparison
 
-Each model faced the same 150 unseen three-number puzzles and 150 four-number puzzles. We repeated training and sampling with seeds 7, 17, 29, 43 and 61. Every row below includes all five seeds. **Valid** means the answer uses every supplied number exactly once with legal syntax. **Correct** also requires hitting the target. **Pass@4** counts groups where at least one attempt was correct.
+Each model faced the same 150 three-number puzzles and 150 four-number puzzles. “Unseen” means their operand combinations were held out of this experiment’s training data. We cannot check which arithmetic examples Qwen saw during pretraining. We repeated training and sampling with seeds 7, 17, 29, 43 and 61. Every row below includes all five seeds, giving 750 puzzle–seed groups for each length. **Valid** means the answer uses every supplied number exactly once with legal syntax. **Correct** also requires hitting the target. **Pass@4** counts groups where at least one attempt was correct.
 
 | Training | Valid triples | Correct triples | Pass@4 on triples | Valid four-number draws | Correct four-number draws |
 |---|---:|---:|---:|---:|---:|
@@ -26,6 +26,16 @@ The distribution explains the tradeoff. SFT alone got all four attempts right on
 Without a supervised warm-up, only 1,798 of 7,500 training groups contained both a success and a failure. After SFT, 3,341 groups did. The two GRPO stages processed the same number of prompts but took 3,596 and 6,682 optimizer steps, respectively. The number of usable reward signals is part of the effect we measured.
 
 Results on four-number puzzles show a large cost. The two-stage model produced a legal expression with all four inputs in only 15 out of 3,000 attempts. Of the remaining answers, 2,977 used the wrong numbers and eight failed the syntax check. None hit the length cap. The main experiment offers little evidence of transfer to a new puzzle length.
+
+## What if we give SFT another epoch?
+
+In a [separate control](continued.md), we continued from the exact SFT checkpoint, including its optimizer state, and trained on the same 1,500 prompts in the same order as the GRPO stage. This matches the number of extra prompts. GRPO still generated and scored eight responses per prompt, so computation and supervision differ.
+
+The second SFT epoch reached **23.8%** sampled accuracy (713/3,000) and **54.5%** pass@4 (409/750). SFT → GRPO led by 3.2 percentage points on sampled accuracy, but the paired 95% interval ranged from −0.7 to +6.9 points. The data do not establish which of those two recipes has better single-draw accuracy. With four attempts, SFT twice led by 12.7 points (95% interval +6.9 to +18.5).
+
+## Does the model use the target?
+
+We [changed only the target](targets.md) to another solvable number for each held-out triple. Each draw was graded twice, once against the requested target and once against the alternate target. SFT → GRPO hit the requested target on 30.3% of draws and the other target on 13.5%. The original model scored 3.1% and 2.5%. This is evidence that the learned outputs respond to the target. It does not explain how the model chooses its arithmetic.
 
 ## Audit the result
 
