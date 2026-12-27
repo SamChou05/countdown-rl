@@ -2,13 +2,16 @@
 
 import argparse
 import json
+from collections import Counter, defaultdict
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 
 from .compare import _intervals, _load
-from .evidence import _records
-from .puzzles import Puzzle, grade
+from .evidence import _records, _verify
+from .mixture_data import mixed_train
+from .puzzles import Puzzle, grade, make_splits
 from .report import ARMS
 
 # Directory, expected evaluation arm, supervised prompts, reinforcement prompts.
@@ -130,12 +133,75 @@ def mixture_report(main_paths: list[Path], out: Path) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _signals(rows, order, puzzles, k):
+    """Check each rollout against the actual puzzle and matched position."""
+    totals = defaultdict(Counter)
+    if sorted(order) != list(range(len(puzzles))):
+        raise ValueError("Expected one complete pass over training puzzles")
+    for step, (row, i) in enumerate(zip(rows, order, strict=True), 1):
+        puzzle = puzzles[i]
+        if row["step"] != step or row["ids"] != [i] or row["arm"] != "sft_grpo":
+            raise ValueError("Training order differs between branches")
+        scores = _verify(row, puzzle, k, f"Training step {step}")
+        mixed = 0 < scores["correct"] < k
+        if (row["mixed"], row["skipped"], row["reward"]) != (
+            mixed,
+            not mixed,
+            scores["correct"] / k,
+        ):
+            raise ValueError("Inconsistent rollout rewards")
+        totals[len(puzzle.numbers)].update(scores, groups=1, mixed=int(mixed))
+    return totals
+
+
+def feedback(main_paths, out):
+    """Summarize scored GRPO groups separately by training length."""
+    counts = defaultdict(Counter)
+    for path in main_paths:
+        cfg = SimpleNamespace(**json.loads((path / "config.json").read_text()))
+        folder = out / f"seed-{cfg.seed}"
+        n = json.loads((folder / "study.json").read_text())["n_quads"]
+        pools = {
+            "Three": make_splits(cfg.data_seed, cfg.train_size, 0, 0, 0)["train"],
+            "Mixed": mixed_train(cfg, n),
+        }
+        reference = [r for r in _records(path / "train.jsonl") if r["arm"] == "sft_grpo"]
+        order = [r["ids"][0] for r in reference]
+        for label in ("B", "D", "E", "F"):
+            variant, _, _, data = RECIPES[label]
+            rows = _records(folder / variant / "train.jsonl") if variant else reference
+            for size, totals in _signals(rows, order, pools[data], cfg.group_size).items():
+                counts[label, size].update(totals)
+    lines = [
+        "",
+        "## Which training puzzles gave a learning signal?",
+        "",
+        (
+            "A group contributes an update only if it contains both correct and incorrect "
+            "answers. Counts include every training group, even those skipped by the optimizer."
+        ),
+        "",
+        "| Recipe | Operands | Groups | Mixed rewards | Valid draws | Correct draws |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for (label, size), c in sorted(counts.items()):
+        lines.append(
+            f"| {label} | {size} | {c['groups']:,} | {c['mixed']:,} ({c['mixed'] / c['groups']:.1%}) "
+            f"| {c['valid']:,}/{c['draws']:,} | {c['correct']:,}/{c['draws']:,} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("main_paths", nargs="+", type=Path, metavar="MAIN_RUN")
     parser.add_argument("--out", type=Path, default=Path("runs/mixture"), help="Study directory")
+    parser.add_argument("--training", action="store_true", help="Regrade training groups by length")
     args = parser.parse_args()
     try:
-        print(mixture_report(args.main_paths, args.out), end="")
+        report = mixture_report(args.main_paths, args.out)
+        if args.training:
+            report += feedback(args.main_paths, args.out)
+        print(report, end="")
     except (OSError, ValueError, KeyError) as exc:
         parser.error(str(exc))

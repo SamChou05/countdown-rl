@@ -134,3 +134,46 @@ def test_study_provenance_and_cli(tmp_path):
         manifest.write_text(json.dumps(meta | changes))
         with pytest.raises(ValueError):
             mixture_report([a, b], folder.parent)
+
+
+def test_signal_counts_by_length():
+    from countdown.mixture_report import _signals
+    from countdown.puzzles import Puzzle
+
+    puzzles = [Puzzle((2, 3, 7), 23, "2+3*7"), Puzzle((2, 3, 7, 1), 24, "2+3*7+1")]
+    rows = [
+        {
+            "step": 1,
+            "ids": [1],
+            "numbers": [2, 3, 7, 1],
+            "arm": "sft_grpo",
+            "target": 24,
+            "responses": ["7*3+2", "1+2+3+7"],
+            "grades": ["numbers", "wrong"],
+            "truncated": 0,
+            "reward": 0.0,
+            "skipped": True,
+            "mixed": False,
+        },
+        {
+            "step": 2,
+            "ids": [0],
+            "numbers": [2, 3, 7],
+            "arm": "sft_grpo",
+            "target": 23,
+            "responses": ["7*3+2", "1+2+3+7"],
+            "grades": ["correct", "numbers"],
+            "truncated": 0,
+            "reward": 0.5,
+            "skipped": False,
+            "mixed": True,
+        },
+    ]
+    totals = _signals(rows, [1, 0], puzzles, 2)
+    assert totals[3]["mixed"] == 1 and totals[4]["mixed"] == 0
+    assert totals[4]["valid"] == 1 and totals[3]["correct"] == 1
+    with pytest.raises(ValueError, match="order"):
+        _signals(rows, [0, 1], puzzles, 2)
+    rows[0]["mixed"] = True
+    with pytest.raises(ValueError, match="rewards"):
+        _signals(rows, [1, 0], puzzles, 2)

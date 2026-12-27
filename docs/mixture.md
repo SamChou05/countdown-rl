@@ -34,5 +34,5 @@ These commands require all five completed main runs, including their SFT adapter
 
 ```bash
 uv run --locked python -m countdown.mixture runs/main/seed-*/ --n-quads 300 --out runs/mixture
-uv run --locked python -m countdown.mixture_report runs/main/seed-*/ --out runs/mixture > runs/mixture/summary.md
+uv run --locked python -m countdown.mixture_report --training runs/main/seed-*/ --out runs/mixture > runs/mixture/summary.md
 ```
