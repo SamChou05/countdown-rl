@@ -6,6 +6,14 @@ Try making **23** from **2, 3, 7**. The answer `7*3+2` earns 1. The expression `
 
 This lab uses [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) on Apple Silicon. MLX-LM supplies the model, tokenization, cache and LoRA layers. The [training loop](countdown/training.py) and [losses](countdown/losses.py) are short enough to read in one sitting.
 
+## What happened on the Mac
+
+Across five seeds, supervised training followed by GRPO raised accuracy from **20.4% to 26.9%** compared with supervised training alone. When we gave each model four tries, the share of puzzles solved at least once fell from **50.4% to 41.9%**. Both results are for unseen three-number puzzles at temperature 1.
+
+[Read the results and limitations](docs/results/README.md) or inspect the [puzzle-level counts](docs/results/puzzles.csv).
+
+![Accuracy and coverage on the three-number test](docs/results/outcomes.svg)
+
 ## Start here
 
 Use an Apple Silicon Mac with [uv](https://docs.astral.sh/uv/). The lockfile selects Python 3.12 and the tested MLX packages. Unit tests use small local arrays. The first model command downloads roughly 1 GB of weights to the Hugging Face cache. All training and scoring run locally.

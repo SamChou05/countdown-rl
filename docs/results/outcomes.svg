@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg font-family="system-ui, Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 680" width="1080" height="680" role="img">
+  <title>Correct answers in four attempts</title>
+  <desc>Three-number test · 150 puzzles × 5 seeds = 750 groups · 3,000 draws per model. Group counts for zero to four correct answers. SFT had 372, 228, 89, 39, 22. SFT → GRPO had 436, 86, 61, 68, 99.</desc>
+  <rect width="1080" height="680" fill="white" />
+  <text x="36" y="50" font-size="30" text-anchor="start" font-weight="600" fill="#182537">Correct answers in four attempts</text>
+  <text x="36" y="80" font-size="17" text-anchor="start" font-weight="400" fill="#506075">Three-number test · 150 puzzles × 5 seeds = 750 groups · 3,000 draws per model</text>
+  <text x="36" y="116" font-size="16" text-anchor="start" font-weight="600" fill="#182537">Share of groups</text>
+  <rect x="765" y="32" width="18" height="18" fill="#1767ac" />
+  <text x="792" y="48" font-size="18" text-anchor="start" font-weight="600" fill="#182537">SFT</text>
+  <rect x="871" y="32" width="18" height="18" fill="#00775d" />
+  <text x="898" y="48" font-size="18" text-anchor="start" font-weight="600" fill="#182537">SFT → GRPO</text>
+  <text x="75" y="404.0" font-size="15" text-anchor="end" font-weight="400" fill="#506075">0%</text>
+  <line x1="88" x2="1043" y1="399.0" y2="399.0" stroke="#d9e1e8" />
+  <text x="75" y="362.1666666666667" font-size="15" text-anchor="end" font-weight="400" fill="#506075">10%</text>
+  <line x1="88" x2="1043" y1="357.1666666666667" y2="357.1666666666667" stroke="#d9e1e8" />
+  <text x="75" y="320.3333333333333" font-size="15" text-anchor="end" font-weight="400" fill="#506075">20%</text>
+  <line x1="88" x2="1043" y1="315.3333333333333" y2="315.3333333333333" stroke="#d9e1e8" />
+  <text x="75" y="278.5" font-size="15" text-anchor="end" font-weight="400" fill="#506075">30%</text>
+  <line x1="88" x2="1043" y1="273.5" y2="273.5" stroke="#d9e1e8" />
+  <text x="75" y="236.66666666666666" font-size="15" text-anchor="end" font-weight="400" fill="#506075">40%</text>
+  <line x1="88" x2="1043" y1="231.66666666666666" y2="231.66666666666666" stroke="#d9e1e8" />
+  <text x="75" y="194.83333333333334" font-size="15" text-anchor="end" font-weight="400" fill="#506075">50%</text>
+  <line x1="88" x2="1043" y1="189.83333333333334" y2="189.83333333333334" stroke="#d9e1e8" />
+  <text x="75" y="153.0" font-size="15" text-anchor="end" font-weight="400" fill="#506075">60%</text>
+  <line x1="88" x2="1043" y1="148.0" y2="148.0" stroke="#d9e1e8" />
+  <text x="183" y="427" font-size="18" text-anchor="middle" font-weight="600" fill="#182537">0 correct</text>
+  <rect x="115" y="191.50666666666666" width="64" height="207.49333333333334" fill="#1767ac">
+    <title>SFT · 0 correct · 372/750 groups</title>
+  </rect>
+  <rect x="113" y="164.50666666666666" width="68" height="23" fill="white" />
+  <text x="147" y="181.50666666666666" font-size="17" text-anchor="middle" font-weight="600" fill="#182537">49.6%</text>
+  <rect x="187" y="155.80888888888887" width="64" height="243.19111111111113" fill="#00775d">
+    <title>SFT → GRPO · 0 correct · 436/750 groups</title>
+  </rect>
+  <rect x="185" y="128.80888888888887" width="68" height="23" fill="white" />
+  <text x="219" y="145.80888888888887" font-size="17" text-anchor="middle" font-weight="600" fill="#182537">58.1%</text>
+  <text x="374" y="427" font-size="18" text-anchor="middle" font-weight="600" fill="#182537">1 correct</text>
+  <rect x="306" y="271.82666666666665" width="64" height="127.17333333333333" fill="#1767ac">
+    <title>SFT · 1 correct · 228/750 groups</title>
+  </rect>
+  <rect x="304" y="244.82666666666665" width="68" height="23" fill="white" />
+  <text x="338" y="261.82666666666665" font-size="17" text-anchor="middle" font-weight="600" fill="#182537">30.4%</text>
+  <rect x="378" y="351.0311111111111" width="64" height="47.968888888888884" fill="#00775d">
+    <title>SFT → GRPO · 1 correct · 86/750 groups</title>
+  </rect>
+  <rect x="376" y="324.0311111111111" width="68" height="23" fill="white" />
+  <text x="410" y="341.0311111111111" font-size="17" text-anchor="middle" font-weight="600" fill="#182537">11.5%</text>
+  <text x="565" y="427" font-size="18" text-anchor="middle" font-weight="600" fill="#182537">2 correct</text>
+  <rect x="497" y="349.35777777777776" width="64" height="49.64222222222222" fill="#1767ac">
+    <title>SFT · 2 correct · 89/750 groups</title>
+  </rect>
+  <rect x="495" y="322.35777777777776" width="68" height="23" fill="white" />
+  <text x="529" y="339.35777777777776" font-size="17" text-anchor="middle" font-weight="600" fill="#182537">11.9%</text>
+  <rect x="569" y="364.97555555555556" width="64" height="34.02444444444444" fill="#00775d">
+    <title>SFT → GRPO · 2 correct · 61/750 groups</title>
+  </rect>
+  <rect x="567" y="337.97555555555556" width="68" height="23" fill="white" />
+  <text x="601" y="354.97555555555556" font-size="17" text-anchor="middle" font-weight="600" fill="#182537">8.1%</text>
+  <text x="756" y="427" font-size="18" text-anchor="middle" font-weight="600" fill="#182537">3 correct</text>
+  <rect x="688" y="377.24666666666667" width="64" height="21.753333333333334" fill="#1767ac">
+    <title>SFT · 3 correct · 39/750 groups</title>
+  </rect>
+  <rect x="686" y="350.24666666666667" width="68" height="23" fill="white" />
+  <text x="720" y="367.24666666666667" font-size="17" text-anchor="middle" font-weight="600" fill="#182537">5.2%</text>
+  <rect x="760" y="361.0711111111111" width="64" height="37.92888888888889" fill="#00775d">
+    <title>SFT → GRPO · 3 correct · 68/750 groups</title>
+  </rect>
+  <rect x="758" y="334.0711111111111" width="68" height="23" fill="white" />
+  <text x="792" y="351.0711111111111" font-size="17" text-anchor="middle" font-weight="600" fill="#182537">9.1%</text>
+  <text x="947" y="427" font-size="18" text-anchor="middle" font-weight="600" fill="#182537">4 correct</text>
+  <rect x="879" y="386.7288888888889" width="64" height="12.27111111111111" fill="#1767ac">
+    <title>SFT · 4 correct · 22/750 groups</title>
+  </rect>
+  <rect x="877" y="359.7288888888889" width="68" height="23" fill="white" />
+  <text x="911" y="376.7288888888889" font-size="17" text-anchor="middle" font-weight="600" fill="#182537">2.9%</text>
+  <rect x="951" y="343.78" width="64" height="55.220000000000006" fill="#00775d">
+    <title>SFT → GRPO · 4 correct · 99/750 groups</title>
+  </rect>
+  <rect x="949" y="316.78" width="68" height="23" fill="white" />
+  <text x="983" y="333.78" font-size="17" text-anchor="middle" font-weight="600" fill="#182537">13.2%</text>
+  <line x1="36" y1="457" x2="1043" y2="457" stroke="#d9e1e8" />
+  <line x1="36" y1="527" x2="1043" y2="527" stroke="#d9e1e8" />
+  <line x1="36" y1="620" x2="1043" y2="620" stroke="#d9e1e8" />
+  <text x="366" y="488" font-size="19" text-anchor="middle" font-weight="600" fill="#182537">Sampled accuracy</text>
+  <text x="366" y="511" font-size="16" text-anchor="middle" font-weight="400" fill="#506075">Correct draws</text>
+  <text x="366" y="652" font-size="19" text-anchor="middle" font-weight="600" fill="#182537">+6.6 pp</text>
+  <text x="636" y="488" font-size="19" text-anchor="middle" font-weight="600" fill="#182537">Pass@4</text>
+  <text x="636" y="511" font-size="16" text-anchor="middle" font-weight="400" fill="#506075">Groups with ≥1 correct</text>
+  <text x="636" y="652" font-size="19" text-anchor="middle" font-weight="600" fill="#182537">-8.5 pp</text>
+  <text x="915" y="488" font-size="19" text-anchor="middle" font-weight="600" fill="#182537">Four for four</text>
+  <text x="915" y="511" font-size="16" text-anchor="middle" font-weight="400" fill="#506075">Groups with 4 correct</text>
+  <text x="915" y="652" font-size="19" text-anchor="middle" font-weight="600" fill="#182537">+10.3 pp</text>
+  <rect x="36" y="548" width="16" height="16" fill="#1767ac" />
+  <text x="64" y="563" font-size="18" text-anchor="start" font-weight="600" fill="#182537">SFT</text>
+  <text x="366" y="563" font-size="20" text-anchor="middle" font-weight="400" fill="#506075">20.4%</text>
+  <text x="636" y="563" font-size="20" text-anchor="middle" font-weight="400" fill="#506075">50.4%</text>
+  <text x="915" y="563" font-size="20" text-anchor="middle" font-weight="400" fill="#506075">2.9%</text>
+  <rect x="36" y="587" width="16" height="16" fill="#00775d" />
+  <text x="64" y="602" font-size="18" text-anchor="start" font-weight="600" fill="#182537">SFT → GRPO</text>
+  <text x="366" y="602" font-size="20" text-anchor="middle" font-weight="400" fill="#506075">26.9%</text>
+  <text x="636" y="602" font-size="20" text-anchor="middle" font-weight="400" fill="#506075">41.9%</text>
+  <text x="915" y="602" font-size="20" text-anchor="middle" font-weight="400" fill="#506075">13.2%</text>
+  <text x="36" y="652" font-size="18" text-anchor="start" font-weight="600" fill="#182537">Change after GRPO</text>
+</svg>

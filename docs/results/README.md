@@ -1,0 +1,44 @@
+# GRPO changed which puzzles the model could solve
+
+After supervised fine-tuning (SFT), adding GRPO gave **197 more correct answers** across 3,000 three-number attempts. It also left **64 more groups with no correct answer**. Each group consists of four attempts on one puzzle by one training seed.
+
+This matters when choosing how to use the model. At the default temperature, SFT → GRPO scored best if we drew one answer at random. If we could draw four and keep any answer the verifier accepted, SFT alone solved the most groups.
+
+![Grouped results for four tries at each test puzzle](outcomes.svg)
+
+## Main comparison
+
+Each model faced the same 150 unseen three-number puzzles and 150 four-number puzzles. We repeated training and sampling with seeds 7, 17, 29, 43 and 61. Every row below includes all five seeds. **Valid** means the answer uses every supplied number exactly once with legal syntax. **Correct** also requires hitting the target. **Pass@4** counts groups where at least one attempt was correct.
+
+| Training | Valid triples | Correct triples | Pass@4 on triples | Valid four-number draws | Correct four-number draws |
+|---|---:|---:|---:|---:|---:|
+| Original model | 996/3,000 | 104/3,000 (3.5%) | 92/750 (12.3%) | 1,441/3,000 | 10/3,000 |
+| SFT | 2,913/3,000 | 611/3,000 (20.4%) | 378/750 (50.4%) | 70/3,000 | 1/3,000 |
+| GRPO | 2,766/3,000 | 350/3,000 (11.7%) | 154/750 (20.5%) | 405/3,000 | 5/3,000 |
+| SFT → GRPO | 2,956/3,000 | 808/3,000 (26.9%) | 314/750 (41.9%) | 15/3,000 | 1/3,000 |
+
+The [prespecified comparison](../experiment.md) between SFT → GRPO and SFT showed a gain of **6.6 percentage points** in sampled accuracy on triples (95% paired interval +2.8 to +10.5). Accuracy rose in all five seeds. The secondary pass@4 metric fell **8.5 points** (−14.3 to −2.9). The changes use unrounded counts. We resampled puzzle IDs while keeping all models and seeds paired. These intervals describe uncertainty over puzzles conditional on the five seeds.
+
+The distribution explains the tradeoff. SFT alone got all four attempts right on 22 groups. SFT → GRPO did so on 99 groups. But it also missed all four attempts more often. Of the groups that SFT solved at least once, 158 went unsolved after GRPO. The reverse happened in 94 groups. [See the paired counts](outcomes.md).
+
+## What training changed
+
+Without a supervised warm-up, only 1,798 of 7,500 training groups contained both a success and a failure. After SFT, 3,341 groups did. The two GRPO stages processed the same number of prompts but took 3,596 and 6,682 optimizer steps, respectively. The number of usable reward signals is part of the effect we measured.
+
+Results on four-number puzzles show a large cost. The two-stage model produced a legal expression with all four inputs in only 15 out of 3,000 attempts. Of the remaining answers, 2,977 used the wrong numbers and eight failed the syntax check. None hit the length cap. The main experiment offers little evidence of transfer to a new puzzle length.
+
+## Audit the result
+
+- [Paired estimates and individual seeds](summary.md) include validation, test and four-number results. For very small rates, use the counts above because the generated report rounds to one decimal place.
+- [Per-puzzle counts](puzzles.csv) contain one row per training seed, model, split and puzzle. [Training counts](training.csv) include each stage's optimizer updates and training time, excluding evaluation.
+- [The pilot](../pilot/README.md) helped check the setup on validation puzzles. It is excluded from the main results.
+
+The evidence exporter regenerated every puzzle and checked the saved grades against 29,120 evaluation answers and 120,000 GRPO training answers. The raw model responses and adapters stay local.
+
+Regenerate the main reports in a separate directory after the five runs finish.
+
+```bash
+uv run --locked python -m countdown.evidence --out runs/audit --training runs/main/seed-*/
+uv run --locked python -m countdown.outcomes runs/audit
+uv run --locked python -m countdown.compare runs/main/seed-*/ > runs/audit/summary.md
+```
