@@ -6,6 +6,8 @@ Try making **23** from **2, 3, 7**. The answer `7*3+2` earns 1. The expression `
 
 This lab uses [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) on Apple Silicon. MLX-LM supplies the model, tokenization, cache and LoRA layers. The [training loop](countdown/training.py) and [losses](countdown/losses.py) are short enough to read in one sitting.
 
+**[Start with the 30-minute lab](docs/first-lab.md)** if you already know PyTorch. You'll score a saved rollout, compute its advantages and train a smaller group. The original experiment stays intact.
+
 ## What happened on the Mac
 
 Across five seeds, supervised training followed by GRPO raised accuracy from **20.4% to 26.9%** compared with supervised training alone. When we gave each model four tries, the share of puzzles solved at least once fell from **50.4% to 41.9%**. Both results are for three-number puzzles held out of training at temperature 1. A second supervised epoch reached **23.8% accuracy and 54.5% coverage**. The [comparison with extra supervision](docs/results/continued.md) leaves the single-answer advantage of GRPO uncertain.
