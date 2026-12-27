@@ -67,6 +67,8 @@ The two-stage arm gets both demonstration and reinforcement updates on the train
 
 ## Inspect, pause and resume
 
+On the M2 Max, each main seed took about 23–27 minutes. See [verification and adapter loading](docs/verification.md) for the clean checkout, restart checks, and an MLX-LM example.
+
 Every output lives under the run directory. The Git ignore rules exclude generated logs, optimizer states, adapters and local environments.
 
 | File | Contents |
