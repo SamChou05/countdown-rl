@@ -100,7 +100,7 @@ uv run python -m countdown.compare runs/pilot runs/pilot-17
 - [Match the extra prompts](docs/results/continued.md) by running another epoch of supervised training.
 - [Change the target](docs/results/targets.md) while keeping the numbers in place.
 - [Mix puzzle lengths](docs/mixture.md) to see when the model gets useful rewards. The [observed counts](docs/results/mixture.md) show how often an update was possible.
-- [Change the sampling temperature](docs/sampling.md) to explore how decoding affects the result.
+- [Change the sampling temperature](docs/sampling.md) and compare [how many distinct answers](docs/results/sampling.md) each model generated.
 
 ## Reproduce the main experiment
 

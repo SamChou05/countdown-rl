@@ -50,6 +50,12 @@ After noticing the drop on four-number puzzles, we [replaced 300 of 1,500 traini
 
 The two branches that used four numbers in GRPO attempted exactly the same puzzles. With demonstrations of triples only, **5 of 1,500** four-number groups had mixed rewards. With longer demonstrations too, **255 of 1,500** did. The difference matters because the optimizer skips groups that score all zeros or all ones. In this experiment, the examples helped the model attempt the right kind of expression often enough to receive useful feedback. Arithmetic accuracy remained low.
 
+## Can more varied sampling recover coverage?
+
+In a [separate decoding experiment](sampling.md), the original SFT and SFT → GRPO adapters each generated 16 fresh draws per test puzzle at each of four temperatures. At temperature 1 the SFT model averaged **9.02 distinct valid expressions** per 16 draws, versus **3.29** for SFT → GRPO. We counted strings after removing whitespace, so equivalent arithmetic can count as different.
+
+For the two-stage model, increasing temperature from 1.0 to 1.3 raised estimated pass@4 from 41.0% to 43.2% while accuracy slipped from 26.6% to 25.7%. SFT alone reached 79.7% pass@16 at temperature 1.0. The best observed pass@16 for SFT → GRPO was 59.1% at 1.6. These figures are exploratory. The [sampling protocol](../sampling.md) explains the difference between the 16-draw estimates and the main four-draw experiment.
+
 ## Audit the result
 
 - [Paired estimates and individual seeds](summary.md) include validation, test and four-number results. For very small rates, use the counts above because the generated report rounds to one decimal place.
