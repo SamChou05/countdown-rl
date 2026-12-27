@@ -25,3 +25,22 @@ GRPO versus base, pass@4, validity, and the four-number split are secondary diag
 
 1. Continue SFT for one more epoch on the same demonstrations. This matches the number of extra training prompts seen by the two-stage arm. It does not match its token budget or GPU time.
 2. Change the target while keeping the numbers and their order fixed on held-out triples. Compare the same model's score for the requested target against the score for a different solvable target. This checks whether a policy that produces valid expressions is using the target at all. Keep these diagnostics separate from the primary result.
+
+## Replication commands
+
+Run these after all five seeds have finished. The trailing slash limits the wildcard to directories. The first command validates the main run logs against the original puzzles and re-grades all model answers. It exports counts without the completions.
+
+```bash
+uv run --locked python -m countdown.evidence --training --out runs/main runs/main/seed-*/
+uv run --locked python -m countdown.continued runs/main/seed-*/ --out runs/continued
+uv run --locked python -m countdown.targets runs/main/seed-*/ --out runs/main/targets.md
+```
+
+The second and third commands require the original model cache and local adapters. Both accept a Unix timestamp via `--deadline` and resume when rerun. The second command writes to a separate directory and retains Adam's state. The third appends new results to `targets.jsonl` in each seed folder. It cycles to the next larger eligible target or wraps to the smallest. Each alternate prompt uses the original sampling seed.
+
+Rebuild the reports from existing logs without generating new responses. The second SFT report checks the source checkpoint's checksum, so keep the original state file.
+
+```bash
+uv run --locked python -m countdown.continued runs/main/seed-*/ --report-only > runs/continued/summary.md
+uv run --locked python -m countdown.targets runs/main/seed-*/ --report-only --out runs/main/targets.md
+```
