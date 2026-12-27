@@ -44,3 +44,9 @@ The exploratory study used the same four-number test that motivated it. After fo
 The primary contrast is **mixed SFT → mixed GRPO versus mixed SFT** on the fraction of attempted answers that solve the puzzle. Use all five final adapters for each recipe, evaluation IDs 150 through 999, four temperature-1 draws per prompt and the ordinary 24-token cap. Report a paired percentile interval over the 850 puzzles, keeping all seeds together. Treat pass@4 and validity as secondary measures.
 
 Also score the two branches that mixed the puzzle lengths in just one of the two stages. Compare both stages mixed against mixed GRPO after triple-only SFT to see whether the warm-up matters. If time runs short, report only complete matched cohorts and flag unfinished work. Counts on the new puzzles stay separate from the earlier 150.
+
+Reproduce this check with the completed mixed runs. The command prints Markdown and saves resumable per-puzzle logs. Add `--report-only` to verify the results again without loading the adapters.
+
+```bash
+uv run --locked python -m countdown.holdout runs/mixture/seed-*/ --out runs/holdout
+```
