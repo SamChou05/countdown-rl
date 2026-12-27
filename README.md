@@ -28,6 +28,8 @@ open runs/pilot/curves.svg
 
 Replay finds the first group containing both a success and a failure. Add `--step 1` to inspect a specific group, even if all attempts failed. Before reading the [worked GRPO lesson](docs/lesson.md), try to predict which samples have a positive advantage and what changes if every attempt is correct.
 
+See the [validation pilot and learning curves](docs/pilot/README.md) for a worked example.
+
 ## The four models
 
 | Arm | Starting point | Training signal |

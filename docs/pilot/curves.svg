@@ -1,0 +1,440 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg font-family="system-ui, Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 800" width="1160" height="800" role="img">
+  <title>Countdown learning curves</title>
+  <desc>Supervised loss, mean reward, mixed reward groups and validation accuracy by step. Triangles mark the base model, circles SFT, squares GRPO and diamonds GRPO after SFT.</desc>
+  <rect width="1160" height="800" fill="white" />
+  <text x="40" y="54" font-size="29" text-anchor="start" font-weight="600" fill="#182537">Countdown learning curves</text>
+  <g transform="translate(620.00,46.00) scale(6)" fill="#626177" stroke="white" stroke-width="0.22">
+    <path d="M0 -1.1 L1.2 0.9 L-1.2 0.9 Z" />
+  </g>
+  <text x="636" y="52" font-size="16" text-anchor="start" font-weight="600" fill="#182537">Base</text>
+  <g transform="translate(735.00,46.00) scale(6)" fill="#1767ac" stroke="white" stroke-width="0.22">
+    <circle r="1.1" />
+  </g>
+  <text x="751" y="52" font-size="16" text-anchor="start" font-weight="600" fill="#182537">SFT</text>
+  <g transform="translate(845.00,46.00) scale(6)" fill="#bd520e" stroke="white" stroke-width="0.22">
+    <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+  </g>
+  <text x="861" y="52" font-size="16" text-anchor="start" font-weight="600" fill="#182537">GRPO</text>
+  <g transform="translate(965.00,46.00) scale(6)" fill="#00775d" stroke="white" stroke-width="0.22">
+    <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+  </g>
+  <text x="981" y="52" font-size="16" text-anchor="start" font-weight="600" fill="#182537">SFT → GRPO</text>
+  <line x1="40" x2="1120" y1="82" y2="82" stroke="#d9e1e8" />
+  <line x1="40" x2="1120" y1="410" y2="410" stroke="#d9e1e8" />
+  <line x1="40" x2="1120" y1="734" y2="734" stroke="#d9e1e8" />
+  <g id="loss" transform="translate(40,120)">
+    <text x="0" y="0" font-size="22" text-anchor="start" font-weight="600" fill="#182537">SFT loss</text>
+    <text x="0" y="25" font-size="15" text-anchor="start" font-weight="400" fill="#506075">Cross-entropy per answer token  ·  10-step bins</text>
+    <text x="48" y="237.0" font-size="14" text-anchor="end" font-weight="400" fill="#506075">0</text>
+    <line x1="61" y1="232.0" x2="493" y2="232.0" stroke="#d9e1e8" />
+    <text x="48" y="193.0" font-size="14" text-anchor="end" font-weight="400" fill="#506075">0.2</text>
+    <line x1="61" y1="188.0" x2="493" y2="188.0" stroke="#d9e1e8" />
+    <text x="48" y="149.0" font-size="14" text-anchor="end" font-weight="400" fill="#506075">0.4</text>
+    <line x1="61" y1="144.0" x2="493" y2="144.0" stroke="#d9e1e8" />
+    <text x="48" y="104.99999999999997" font-size="14" text-anchor="end" font-weight="400" fill="#506075">0.6</text>
+    <line x1="61" y1="99.99999999999997" x2="493" y2="99.99999999999997" stroke="#d9e1e8" />
+    <text x="48" y="61.0" font-size="14" text-anchor="end" font-weight="400" fill="#506075">0.8</text>
+    <line x1="61" y1="56.0" x2="493" y2="56.0" stroke="#d9e1e8" />
+    <text x="61.0" y="258" font-size="14" text-anchor="middle" font-weight="400" fill="#506075">0</text>
+    <text x="205.0" y="258" font-size="14" text-anchor="middle" font-weight="400" fill="#506075">50</text>
+    <text x="349.0" y="258" font-size="14" text-anchor="middle" font-weight="400" fill="#506075">100</text>
+    <text x="493.0" y="258" font-size="14" text-anchor="middle" font-weight="400" fill="#506075">150</text>
+    <polyline fill="none" stroke="#1767ac" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" points="76.84,72.64 105.64,101.15 134.44,128.96 163.24,129.90 192.04,125.37 220.84,139.04 249.64,140.66 278.44,132.85 307.24,148.03 336.04,138.81 364.84,144.33 393.64,141.29 422.44,157.68 451.24,134.57 480.04,154.86" />
+    <g transform="translate(76.84,72.64) scale(4.5)" fill="#1767ac" stroke="white" stroke-width="0.22">
+      <circle r="1.1" />
+      <title>SFT · Steps 1–10 · 0.7244</title>
+    </g>
+    <g transform="translate(105.64,101.15) scale(4.5)" fill="#1767ac" stroke="white" stroke-width="0.22">
+      <circle r="1.1" />
+      <title>SFT · Steps 11–20 · 0.5948</title>
+    </g>
+    <g transform="translate(134.44,128.96) scale(4.5)" fill="#1767ac" stroke="white" stroke-width="0.22">
+      <circle r="1.1" />
+      <title>SFT · Steps 21–30 · 0.4684</title>
+    </g>
+    <g transform="translate(163.24,129.90) scale(4.5)" fill="#1767ac" stroke="white" stroke-width="0.22">
+      <circle r="1.1" />
+      <title>SFT · Steps 31–40 · 0.4641</title>
+    </g>
+    <g transform="translate(192.04,125.37) scale(4.5)" fill="#1767ac" stroke="white" stroke-width="0.22">
+      <circle r="1.1" />
+      <title>SFT · Steps 41–50 · 0.4847</title>
+    </g>
+    <g transform="translate(220.84,139.04) scale(4.5)" fill="#1767ac" stroke="white" stroke-width="0.22">
+      <circle r="1.1" />
+      <title>SFT · Steps 51–60 · 0.4226</title>
+    </g>
+    <g transform="translate(249.64,140.66) scale(4.5)" fill="#1767ac" stroke="white" stroke-width="0.22">
+      <circle r="1.1" />
+      <title>SFT · Steps 61–70 · 0.4152</title>
+    </g>
+    <g transform="translate(278.44,132.85) scale(4.5)" fill="#1767ac" stroke="white" stroke-width="0.22">
+      <circle r="1.1" />
+      <title>SFT · Steps 71–80 · 0.4507</title>
+    </g>
+    <g transform="translate(307.24,148.03) scale(4.5)" fill="#1767ac" stroke="white" stroke-width="0.22">
+      <circle r="1.1" />
+      <title>SFT · Steps 81–90 · 0.3817</title>
+    </g>
+    <g transform="translate(336.04,138.81) scale(4.5)" fill="#1767ac" stroke="white" stroke-width="0.22">
+      <circle r="1.1" />
+      <title>SFT · Steps 91–100 · 0.4236</title>
+    </g>
+    <g transform="translate(364.84,144.33) scale(4.5)" fill="#1767ac" stroke="white" stroke-width="0.22">
+      <circle r="1.1" />
+      <title>SFT · Steps 101–110 · 0.3985</title>
+    </g>
+    <g transform="translate(393.64,141.29) scale(4.5)" fill="#1767ac" stroke="white" stroke-width="0.22">
+      <circle r="1.1" />
+      <title>SFT · Steps 111–120 · 0.4123</title>
+    </g>
+    <g transform="translate(422.44,157.68) scale(4.5)" fill="#1767ac" stroke="white" stroke-width="0.22">
+      <circle r="1.1" />
+      <title>SFT · Steps 121–130 · 0.3378</title>
+    </g>
+    <g transform="translate(451.24,134.57) scale(4.5)" fill="#1767ac" stroke="white" stroke-width="0.22">
+      <circle r="1.1" />
+      <title>SFT · Steps 131–140 · 0.4429</title>
+    </g>
+    <g transform="translate(480.04,154.86) scale(4.5)" fill="#1767ac" stroke="white" stroke-width="0.22">
+      <circle r="1.1" />
+      <title>SFT · Steps 141–150 · 0.3506</title>
+    </g>
+  </g>
+  <g id="reward" transform="translate(600,120)">
+    <text x="0" y="0" font-size="22" text-anchor="start" font-weight="600" fill="#182537">Mean reward</text>
+    <text x="0" y="25" font-size="15" text-anchor="start" font-weight="400" fill="#506075">Fraction of correct draws, including skipped steps  ·  20-step bins</text>
+    <text x="48" y="237.0" font-size="14" text-anchor="end" font-weight="400" fill="#506075">0%</text>
+    <line x1="61" y1="232.0" x2="493" y2="232.0" stroke="#d9e1e8" />
+    <text x="48" y="193.0" font-size="14" text-anchor="end" font-weight="400" fill="#506075">10%</text>
+    <line x1="61" y1="188.0" x2="493" y2="188.0" stroke="#d9e1e8" />
+    <text x="48" y="149.0" font-size="14" text-anchor="end" font-weight="400" fill="#506075">20%</text>
+    <line x1="61" y1="144.0" x2="493" y2="144.0" stroke="#d9e1e8" />
+    <text x="48" y="104.99999999999997" font-size="14" text-anchor="end" font-weight="400" fill="#506075">30%</text>
+    <line x1="61" y1="99.99999999999997" x2="493" y2="99.99999999999997" stroke="#d9e1e8" />
+    <text x="48" y="61.0" font-size="14" text-anchor="end" font-weight="400" fill="#506075">40%</text>
+    <line x1="61" y1="56.0" x2="493" y2="56.0" stroke="#d9e1e8" />
+    <text x="61.0" y="258" font-size="14" text-anchor="middle" font-weight="400" fill="#506075">0</text>
+    <text x="205.0" y="258" font-size="14" text-anchor="middle" font-weight="400" fill="#506075">100</text>
+    <text x="349.0" y="258" font-size="14" text-anchor="middle" font-weight="400" fill="#506075">200</text>
+    <text x="493.0" y="258" font-size="14" text-anchor="middle" font-weight="400" fill="#506075">300</text>
+    <polyline fill="none" stroke="#bd520e" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="8 4" points="76.12,207.25 104.92,171.50 133.72,207.25 162.52,218.25 191.32,190.75 220.12,190.75 248.92,204.50 277.72,163.25 306.52,212.75 335.32,210.00 364.12,177.00 392.92,185.25 421.72,144.00 450.52,188.00 479.32,174.25" />
+    <g transform="translate(76.12,207.25) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 1–20 · 5.62%</title>
+    </g>
+    <g transform="translate(104.92,171.50) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 21–40 · 13.75%</title>
+    </g>
+    <g transform="translate(133.72,207.25) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 41–60 · 5.62%</title>
+    </g>
+    <g transform="translate(162.52,218.25) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 61–80 · 3.12%</title>
+    </g>
+    <g transform="translate(191.32,190.75) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 81–100 · 9.38%</title>
+    </g>
+    <g transform="translate(220.12,190.75) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 101–120 · 9.38%</title>
+    </g>
+    <g transform="translate(248.92,204.50) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 121–140 · 6.25%</title>
+    </g>
+    <g transform="translate(277.72,163.25) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 141–160 · 15.62%</title>
+    </g>
+    <g transform="translate(306.52,212.75) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 161–180 · 4.38%</title>
+    </g>
+    <g transform="translate(335.32,210.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 181–200 · 5.00%</title>
+    </g>
+    <g transform="translate(364.12,177.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 201–220 · 12.50%</title>
+    </g>
+    <g transform="translate(392.92,185.25) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 221–240 · 10.62%</title>
+    </g>
+    <g transform="translate(421.72,144.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 241–260 · 20.00%</title>
+    </g>
+    <g transform="translate(450.52,188.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 261–280 · 10.00%</title>
+    </g>
+    <g transform="translate(479.32,174.25) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 281–300 · 13.12%</title>
+    </g>
+    <polyline fill="none" stroke="#00775d" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" points="76.12,160.50 104.92,127.50 133.72,171.50 162.52,174.25 191.32,144.00 220.12,155.00 248.92,89.00 277.72,133.00 306.52,190.75 335.32,119.25 364.12,122.00 392.92,116.50 421.72,83.50 450.52,83.50 479.32,119.25" />
+    <g transform="translate(76.12,160.50) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 1–20 · 16.25%</title>
+    </g>
+    <g transform="translate(104.92,127.50) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 21–40 · 23.75%</title>
+    </g>
+    <g transform="translate(133.72,171.50) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 41–60 · 13.75%</title>
+    </g>
+    <g transform="translate(162.52,174.25) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 61–80 · 13.12%</title>
+    </g>
+    <g transform="translate(191.32,144.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 81–100 · 20.00%</title>
+    </g>
+    <g transform="translate(220.12,155.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 101–120 · 17.50%</title>
+    </g>
+    <g transform="translate(248.92,89.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 121–140 · 32.50%</title>
+    </g>
+    <g transform="translate(277.72,133.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 141–160 · 22.50%</title>
+    </g>
+    <g transform="translate(306.52,190.75) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 161–180 · 9.38%</title>
+    </g>
+    <g transform="translate(335.32,119.25) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 181–200 · 25.62%</title>
+    </g>
+    <g transform="translate(364.12,122.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 201–220 · 25.00%</title>
+    </g>
+    <g transform="translate(392.92,116.50) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 221–240 · 26.25%</title>
+    </g>
+    <g transform="translate(421.72,83.50) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 241–260 · 33.75%</title>
+    </g>
+    <g transform="translate(450.52,83.50) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 261–280 · 33.75%</title>
+    </g>
+    <g transform="translate(479.32,119.25) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 281–300 · 25.62%</title>
+    </g>
+  </g>
+  <g id="mixed" transform="translate(40,447)">
+    <text x="0" y="0" font-size="22" text-anchor="start" font-weight="600" fill="#182537">Mixed groups</text>
+    <text x="0" y="25" font-size="15" text-anchor="start" font-weight="400" fill="#506075">Groups with both right and wrong answers  ·  20-step bins</text>
+    <text x="48" y="237.0" font-size="14" text-anchor="end" font-weight="400" fill="#506075">0%</text>
+    <line x1="61" y1="232.0" x2="493" y2="232.0" stroke="#d9e1e8" />
+    <text x="48" y="193.0" font-size="14" text-anchor="end" font-weight="400" fill="#506075">20%</text>
+    <line x1="61" y1="188.0" x2="493" y2="188.0" stroke="#d9e1e8" />
+    <text x="48" y="149.0" font-size="14" text-anchor="end" font-weight="400" fill="#506075">40%</text>
+    <line x1="61" y1="144.0" x2="493" y2="144.0" stroke="#d9e1e8" />
+    <text x="48" y="104.99999999999997" font-size="14" text-anchor="end" font-weight="400" fill="#506075">60%</text>
+    <line x1="61" y1="99.99999999999997" x2="493" y2="99.99999999999997" stroke="#d9e1e8" />
+    <text x="48" y="61.0" font-size="14" text-anchor="end" font-weight="400" fill="#506075">80%</text>
+    <line x1="61" y1="56.0" x2="493" y2="56.0" stroke="#d9e1e8" />
+    <text x="61.0" y="258" font-size="14" text-anchor="middle" font-weight="400" fill="#506075">0</text>
+    <text x="205.0" y="258" font-size="14" text-anchor="middle" font-weight="400" fill="#506075">100</text>
+    <text x="349.0" y="258" font-size="14" text-anchor="middle" font-weight="400" fill="#506075">200</text>
+    <text x="493.0" y="258" font-size="14" text-anchor="middle" font-weight="400" fill="#506075">300</text>
+    <polyline fill="none" stroke="#bd520e" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="8 4" points="76.12,177.00 104.92,133.00 133.72,188.00 162.52,199.00 191.32,133.00 220.12,188.00 248.92,177.00 277.72,155.00 306.52,199.00 335.32,210.00 364.12,166.00 392.92,199.00 421.72,144.00 450.52,188.00 479.32,188.00" />
+    <g transform="translate(76.12,177.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 1–20 · 25.00%</title>
+    </g>
+    <g transform="translate(104.92,133.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 21–40 · 45.00%</title>
+    </g>
+    <g transform="translate(133.72,188.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 41–60 · 20.00%</title>
+    </g>
+    <g transform="translate(162.52,199.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 61–80 · 15.00%</title>
+    </g>
+    <g transform="translate(191.32,133.00) scale(7.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 81–100 · 45.00%</title>
+    </g>
+    <g transform="translate(220.12,188.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 101–120 · 20.00%</title>
+    </g>
+    <g transform="translate(248.92,177.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 121–140 · 25.00%</title>
+    </g>
+    <g transform="translate(277.72,155.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 141–160 · 35.00%</title>
+    </g>
+    <g transform="translate(306.52,199.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 161–180 · 15.00%</title>
+    </g>
+    <g transform="translate(335.32,210.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 181–200 · 10.00%</title>
+    </g>
+    <g transform="translate(364.12,166.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 201–220 · 30.00%</title>
+    </g>
+    <g transform="translate(392.92,199.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 221–240 · 15.00%</title>
+    </g>
+    <g transform="translate(421.72,144.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 241–260 · 40.00%</title>
+    </g>
+    <g transform="translate(450.52,188.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 261–280 · 20.00%</title>
+    </g>
+    <g transform="translate(479.32,188.00) scale(4.5)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Steps 281–300 · 20.00%</title>
+    </g>
+    <polyline fill="none" stroke="#00775d" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none" points="76.12,111.00 104.92,78.00 133.72,133.00 162.52,155.00 191.32,133.00 220.12,122.00 248.92,89.00 277.72,100.00 306.52,144.00 335.32,89.00 364.12,122.00 392.92,133.00 421.72,89.00 450.52,78.00 479.32,133.00" />
+    <g transform="translate(76.12,111.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 1–20 · 55.00%</title>
+    </g>
+    <g transform="translate(104.92,78.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 21–40 · 70.00%</title>
+    </g>
+    <g transform="translate(133.72,133.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 41–60 · 45.00%</title>
+    </g>
+    <g transform="translate(162.52,155.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 61–80 · 35.00%</title>
+    </g>
+    <g transform="translate(191.32,133.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 81–100 · 45.00%</title>
+    </g>
+    <g transform="translate(220.12,122.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 101–120 · 50.00%</title>
+    </g>
+    <g transform="translate(248.92,89.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 121–140 · 65.00%</title>
+    </g>
+    <g transform="translate(277.72,100.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 141–160 · 60.00%</title>
+    </g>
+    <g transform="translate(306.52,144.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 161–180 · 40.00%</title>
+    </g>
+    <g transform="translate(335.32,89.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 181–200 · 65.00%</title>
+    </g>
+    <g transform="translate(364.12,122.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 201–220 · 50.00%</title>
+    </g>
+    <g transform="translate(392.92,133.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 221–240 · 45.00%</title>
+    </g>
+    <g transform="translate(421.72,89.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 241–260 · 65.00%</title>
+    </g>
+    <g transform="translate(450.52,78.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 261–280 · 70.00%</title>
+    </g>
+    <g transform="translate(479.32,133.00) scale(4.5)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Steps 281–300 · 45.00%</title>
+    </g>
+  </g>
+  <g id="accuracy" transform="translate(600,447)">
+    <text x="0" y="0" font-size="22" text-anchor="start" font-weight="600" fill="#182537">Validation accuracy</text>
+    <text x="0" y="25" font-size="15" text-anchor="start" font-weight="400" fill="#506075">Fraction correct across 96 sampled answers per checkpoint</text>
+    <text x="48" y="237.0" font-size="14" text-anchor="end" font-weight="400" fill="#506075">0%</text>
+    <line x1="61" y1="232.0" x2="493" y2="232.0" stroke="#d9e1e8" />
+    <text x="48" y="193.0" font-size="14" text-anchor="end" font-weight="400" fill="#506075">10%</text>
+    <line x1="61" y1="188.0" x2="493" y2="188.0" stroke="#d9e1e8" />
+    <text x="48" y="149.0" font-size="14" text-anchor="end" font-weight="400" fill="#506075">20%</text>
+    <line x1="61" y1="144.0" x2="493" y2="144.0" stroke="#d9e1e8" />
+    <text x="48" y="104.99999999999997" font-size="14" text-anchor="end" font-weight="400" fill="#506075">30%</text>
+    <line x1="61" y1="99.99999999999997" x2="493" y2="99.99999999999997" stroke="#d9e1e8" />
+    <text x="48" y="61.0" font-size="14" text-anchor="end" font-weight="400" fill="#506075">40%</text>
+    <line x1="61" y1="56.0" x2="493" y2="56.0" stroke="#d9e1e8" />
+    <text x="61.0" y="258" font-size="14" text-anchor="middle" font-weight="400" fill="#506075">0</text>
+    <text x="205.0" y="258" font-size="14" text-anchor="middle" font-weight="400" fill="#506075">100</text>
+    <text x="349.0" y="258" font-size="14" text-anchor="middle" font-weight="400" fill="#506075">200</text>
+    <text x="493.0" y="258" font-size="14" text-anchor="middle" font-weight="400" fill="#506075">300</text>
+    <g transform="translate(61.00,209.08) scale(6)" fill="#626177" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.1 L1.2 0.9 L-1.2 0.9 Z" />
+      <title>Base · Step 0 · 5.21%</title>
+    </g>
+    <g transform="translate(205.00,158.67) scale(6)" fill="#1767ac" stroke="white" stroke-width="0.22">
+      <circle r="1.1" />
+      <title>SFT · Step 100 · 16.67%</title>
+    </g>
+    <g transform="translate(277.00,167.83) scale(6)" fill="#1767ac" stroke="white" stroke-width="0.22">
+      <circle r="1.1" />
+      <title>SFT · Step 150 · 14.58%</title>
+    </g>
+    <g transform="translate(205.00,209.08) scale(6)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Step 100 · 5.21%</title>
+    </g>
+    <g transform="translate(349.00,213.67) scale(6)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Step 200 · 4.17%</title>
+    </g>
+    <g transform="translate(493.00,199.92) scale(6)" fill="#bd520e" stroke="white" stroke-width="0.22">
+      <rect x="-0.83" y="-0.83" width="1.66" height="1.66" />
+      <title>GRPO · Step 300 · 7.29%</title>
+    </g>
+    <g transform="translate(205.00,126.58) scale(6)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Step 100 · 23.96%</title>
+    </g>
+    <g transform="translate(349.00,140.33) scale(6)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Step 200 · 20.83%</title>
+    </g>
+    <g transform="translate(493.00,117.42) scale(6)" fill="#00775d" stroke="white" stroke-width="0.22">
+      <path d="M0 -1.2 L1.2 0 L0 1.2 L-1.2 0 Z" />
+      <title>SFT → GRPO · Step 300 · 26.04%</title>
+    </g>
+  </g>
+  <text x="40" y="771" font-size="15" text-anchor="start" font-weight="400" fill="#506075">Horizontal axes show steps within each training stage. Lines break at missing steps. Validation points show individual checkpoints.</text>
+</svg>
