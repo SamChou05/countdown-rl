@@ -82,3 +82,14 @@ To repeat the pilot, change only the seed and compare the matched puzzles. The p
 uv run python -m countdown.run configs/pilot.json runs/pilot-17 --seed 17
 uv run python -m countdown.compare runs/pilot runs/pilot-17
 ```
+
+## Reproduce the main experiment
+
+Read the [experiment plan](docs/experiment.md) before looking at the held-out answers. A single run trains all four arms. The second command resumes the first seed if it exists, runs the remaining seeds in sequence and updates `runs/main/summary.md` after each completed run.
+
+```bash
+uv run --locked python -m countdown.run configs/main.json runs/main/seed-7
+./scripts/replicate.sh
+```
+
+To impose a time limit, pass a Unix timestamp in the `DEADLINE` environment variable to the script. It exits with status 75 at the next safe boundary. A limit applies to the whole queue.

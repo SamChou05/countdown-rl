@@ -24,6 +24,9 @@ LORA = {
 
 
 def load_policy(seed: int, adapter: Path | None = None):
+    # Variable-length batches allocate differently sized buffers. Return unused
+    # memory to macOS instead of retaining a large cache across a long run.
+    mx.set_cache_limit(1024**3)
     options = {
         "repo_id": MODEL,
         "revision": REVISION,
