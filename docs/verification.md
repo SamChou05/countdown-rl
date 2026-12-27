@@ -14,6 +14,7 @@ On this Mac, one main seed took about 23–27 minutes. The five-seed queue took 
 | First lab | Every command ran in the clean checkout. The smoke and pilot training logs, validation probes and evaluation rows matched the earlier runs after omitting elapsed seconds. |
 | Pause and resume | Repeated the full seed-7 run with a pause during GRPO. All 3,375 training rows, 1,456 evaluation rows and 15 validation rows matched after ignoring step times. All adapter tensors and Adam state tensors were identical. |
 | Adapter loading | Used the standard MLX-LM loader to load each of the 15 trained main adapters. Replaying the original evaluation seeds reproduced all 21,840 saved responses. |
+| Follow-up adapters | Loaded the 20 mixed-length adapters and five continued SFT adapters with the same standard loader. All 15,000 responses on the original four-number set matched the saved text. |
 | Published files | The [verification script](../scripts/verify-results.sh) rebuilt the ten main and follow-up tables and figures from saved runs. All matched, excluding elapsed seconds. |
 
 These are same-device checks. GPU kernels, tokenizers, model revisions and changes in how random numbers are drawn can make runs differ. The repeated seed is a reproducibility check and contributes no extra observations to the results.
