@@ -12,3 +12,13 @@ Draw 16 responses per puzzle at each temperature. Use fresh sampling seeds, shar
 - **Distinct valid expressions** counts unique valid strings after stripping whitespace. Commutative reorderings may count as different.
 
 Compare the two models at each common temperature. Treat this as a sensitivity analysis on previously inspected test puzzles. Use all completed seeds in order. A higher pass rate after raising the temperature could help someone with a verifier and multiple attempts, even if a person who sees just one answer gets worse results.
+
+## Reproduce
+
+After the main runs, generate the extra draws locally and print a Markdown summary.
+
+```bash
+uv run --locked python -m countdown.sampling runs/main/seed-*/ --out runs/sampling
+```
+
+Use the same command with `--report-only` to regrade saved responses without loading the model. Pass `--deadline` and a Unix timestamp to limit the whole experiment. Rerun with the same input and output directories to resume.

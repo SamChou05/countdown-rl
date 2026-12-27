@@ -84,14 +84,18 @@ def prompt(tokenizer, puzzle, examples=()) -> list[int]:
     return tokenizer.encode(text, add_special_tokens=False)
 
 
-def sample(model, tokenizer, prefix: list[int], count: int, limit: int):
-    """Draw full-softmax continuations at temperature 1. Preserve original token IDs."""
+def sample(model, tokenizer, prefix: list[int], count: int, limit: int, *, temperature=1.0):
+    """Draw full-softmax continuations. Training always uses the default temperature."""
+    if temperature <= 0:
+        raise ValueError("Sampling temperature must be positive")
     cache = make_prompt_cache(model)
     inputs = mx.array([prefix] * count)
     answers = [[] for _ in range(count)]
     stop = tokenizer.eos_token_ids
     for _ in range(limit):
         logits = model(inputs, cache=cache)[:, -1, :].astype(mx.float32)
+        if temperature != 1.0:
+            logits = logits / temperature
         ids = mx.random.categorical(logits)
         for answer, token in zip(answers, ids.tolist(), strict=True):
             if not answer or answer[-1] not in stop:
