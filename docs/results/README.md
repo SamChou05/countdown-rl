@@ -37,6 +37,19 @@ The second SFT epoch reached **23.8%** sampled accuracy (713/3,000) and **54.5%*
 
 We [changed only the target](targets.md) to another solvable number for each held-out triple. Each draw was graded twice, once against the requested target and once against the alternate target. SFT → GRPO hit the requested target on 30.3% of draws and the other target on 13.5%. The original model scored 3.1% and 2.5%. This is evidence that the learned outputs respond to the target. It does not explain how the model chooses its arithmetic.
 
+## Why demonstrations matter on longer puzzles
+
+After noticing the drop on four-number puzzles, we [replaced 300 of 1,500 training prompts](../mixture.md) with four-number puzzles during SFT, GRPO or both. The evaluation reused our original puzzles, so this is exploratory. The [full comparison](mixture.md) includes paired intervals and reward counts.
+
+| When the model saw four numbers | Valid on four numbers | Correct on four numbers | Correct on three numbers |
+|---|---:|---:|---:|
+| Neither stage | 0.5% | 1/3,000 | 26.9% |
+| SFT only, then GRPO on triples | 37.9% | 1.3% | 25.1% |
+| GRPO only, after SFT on triples | 1.4% | 0.1% | 26.8% |
+| Both stages | 80.0% | 3.6% | 26.5% |
+
+The two branches that used four numbers in GRPO attempted exactly the same puzzles. With demonstrations of triples only, **5 of 1,500** four-number groups had mixed rewards. With longer demonstrations too, **255 of 1,500** did. The difference matters because the optimizer skips groups that score all zeros or all ones. In this experiment, the examples helped the model attempt the right kind of expression often enough to receive useful feedback. Arithmetic accuracy remained low.
+
 ## Audit the result
 
 - [Paired estimates and individual seeds](summary.md) include validation, test and four-number results. For very small rates, use the counts above because the generated report rounds to one decimal place.

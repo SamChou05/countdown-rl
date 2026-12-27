@@ -95,6 +95,13 @@ uv run python -m countdown.run configs/pilot.json runs/pilot-17 --seed 17
 uv run python -m countdown.compare runs/pilot runs/pilot-17
 ```
 
+## Go further
+
+- [Match the extra prompts](docs/results/continued.md) by running another epoch of supervised training.
+- [Change the target](docs/results/targets.md) while keeping the numbers in place.
+- [Mix puzzle lengths](docs/mixture.md) to see when the model gets useful rewards. The [observed counts](docs/results/mixture.md) show how often an update was possible.
+- [Change the sampling temperature](docs/sampling.md) to explore how decoding affects the result.
+
 ## Reproduce the main experiment
 
 Read the [experiment plan](docs/experiment.md) before looking at the held-out answers. A single run trains all four arms. The second command resumes the first seed if it exists, runs the remaining seeds in sequence and updates `runs/main/summary.md` after each completed run.
