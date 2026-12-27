@@ -95,12 +95,27 @@ uv run python -m countdown.run configs/pilot.json runs/pilot-17 --seed 17
 uv run python -m countdown.compare runs/pilot runs/pilot-17
 ```
 
+## Explore the saved answers
+
+On the original Mac, open `runs/main/explorer.html` to compare the four models on each puzzle. No downloads or live model are required. Select **SFT only** to find a puzzle that the supervised model solved and the two-stage model missed. Compare the guesses before revealing the reference solution.
+
+To build the explorer from your own completed logs, use the following commands. The HTML contains the individual answers and stays under the ignored `runs/` folder.
+
+```bash
+uv run --locked python -m countdown.explore runs/main/seed-*/ --out runs/main/explorer.html
+open runs/main/explorer.html
+```
+
+The explorer also works with just a pilot run. Replace `runs/main/seed-*/` with `runs/pilot` and use a separate output path.
+
 ## Go further
 
 - [Match the extra prompts](docs/results/continued.md) by running another epoch of supervised training.
 - [Change the target](docs/results/targets.md) while keeping the numbers in place.
 - [Mix puzzle lengths](docs/mixture.md) to see when the model gets useful rewards. The [observed counts](docs/results/mixture.md) show how often an update was possible.
 - [Change the sampling temperature](docs/sampling.md) and compare [how many distinct answers](docs/results/sampling.md) each model generated.
+
+The [replication commands](docs/experiment.md#replication-commands) cover the extra supervised epoch, target changes, and evidence export.
 
 ## Reproduce the main experiment
 

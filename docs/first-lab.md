@@ -54,7 +54,8 @@ for n in (8, 4):
 PY
 ```
 
-The recorded pilot had 76 mixed groups with eight attempts. At step 10 the
+The recorded pilot had 76 mixed groups with eight attempts and 45 when we
+kept just the first four. At step 10 the
 first four rewards all tie at zero, so every advantage becomes zero. This
 exercise only rescored saved answers. A real training run can take a different
 path as soon as the sampled answers or updates change.
