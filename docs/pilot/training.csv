@@ -1,0 +1,4 @@
+seed,arm,steps,updates,mixed,skipped,seconds,draws,correct,valid,format_errors,number_errors,truncated
+7,sft,150,150,,0,17.965698,,,,,,
+7,grpo,300,152,76,224,160.951924,2400,231,2134,102,164,1
+7,sft_grpo,300,322,161,139,249.628193,2400,542,2329,17,54,0
