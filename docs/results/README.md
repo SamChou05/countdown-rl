@@ -81,3 +81,5 @@ uv run --locked python -m countdown.evidence --out runs/audit --training runs/ma
 uv run --locked python -m countdown.outcomes runs/audit
 uv run --locked python -m countdown.compare runs/main/seed-*/ > runs/audit/summary.md
 ```
+
+If you have the original completed main and follow-up runs, `./scripts/verify-results.sh` rebuilds these tables and the outcome chart offline. It compares all ten generated files with the committed versions and ignores elapsed seconds in the training table. This is an integrity check for the recorded experiment. A new training run on a different device or software version can produce different samples.
