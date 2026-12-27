@@ -1,5 +1,7 @@
 # Countdown RL
 
+**[New lab · Train a coding model on GitHub PRs](docs/prlab/README.md)** — mine real Python bugs, test candidate patches in Docker and inspect a working Qwen repair. The arithmetic lab below shares the same local model and training utilities.
+
 Can reinforcement learning teach a small language model to solve arithmetic puzzles after it has already seen worked examples?
 
 Try making **23** from **2, 3, 7**. The answer `7*3+2` earns 1. The expression `7*3+2+0` earns 0 because it introduces an extra number. The [verifier](countdown/puzzles.py) parses a restricted expression tree and grades the arithmetic. It accepts any valid solution.

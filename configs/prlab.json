@@ -1,0 +1,101 @@
+{
+  "package": "more_itertools",
+  "pins": [
+    {
+      "base_sha": "247e15b3a489d5805375c95dfa79486c9bd0eb1b",
+      "fixed_sha": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+      "number": 1153
+    },
+    {
+      "base_sha": "5d946b3590bfe92f1465c1b9b9830dd434745c84",
+      "fixed_sha": "b363d6b82c7082db647bd350560fca5e1d724a16",
+      "number": 1193
+    },
+    {
+      "base_sha": "301c957c8a50eca09c3b6eae416508a91487b552",
+      "fixed_sha": "da37f9de442b69fbcaa9f54fb042c2a6999473a6",
+      "number": 1211
+    },
+    {
+      "base_sha": "516f0a80fb7c2c8562dbb5e318fc2a3d44f4171f",
+      "fixed_sha": "9ddc55c57390707d97d96302eea1992919c8d930",
+      "number": 1223
+    },
+    {
+      "base_sha": "d92f081a089714e0aa92434c797fdd1a06da1290",
+      "fixed_sha": "3e87c08ac878f4bb79349d38ac69ba75c45dc5bf",
+      "number": 1253
+    },
+    {
+      "base_sha": "1da45ae4b61a832ed080f08a8833784aad0a9534",
+      "fixed_sha": "b5e3886a37209bb880f17d82fbf4ba00ece0e41e",
+      "number": 1269
+    },
+    {
+      "base_sha": "aaa9b5581f5f62b3d9dfb95bde609b7b0b486d5b",
+      "fixed_sha": "cd47ab22e88241688ddc45f0c9e925ea3f50329d",
+      "number": 1270
+    },
+    {
+      "base_sha": "3ea9b009b19db0e01a83d51cee43e9935c0d657f",
+      "fixed_sha": "8a930acd4fa0222af8209ae84806c18f260ee9a3",
+      "number": 1276
+    },
+    {
+      "base_sha": "4ebeea3e569388911a0bec740092f3cf996d79f3",
+      "fixed_sha": "b2f3aff7633057d234ec9186c18a53f4df306d08",
+      "number": 1279
+    },
+    {
+      "base_sha": "b2f3aff7633057d234ec9186c18a53f4df306d08",
+      "fixed_sha": "3ea9b009b19db0e01a83d51cee43e9935c0d657f",
+      "number": 1285
+    },
+    {
+      "base_sha": "670b715b307adfe5d2fca08a87ca562cb8bfea2c",
+      "fixed_sha": "1dd480a08bc2a4c399c84bf21cb1558f8b5fc838",
+      "number": 1294
+    },
+    {
+      "base_sha": "790bb0bb2c03e7a07282e5f16f4b1fde35b8fcf5",
+      "fixed_sha": "1ea82a711c69f590054987b5cb194157f8ce8ac4",
+      "number": 1305
+    },
+    {
+      "base_sha": "1ea82a711c69f590054987b5cb194157f8ce8ac4",
+      "fixed_sha": "67fcf640477c78605580f5ee703a54c73c1e7a8a",
+      "number": 1309
+    },
+    {
+      "base_sha": "0fcdde9cce8bfdc3ba5e84711a990a32b74564a4",
+      "fixed_sha": "c0ede7fcd50340170bc7f428b7b658f6e767a34c",
+      "number": 1311
+    },
+    {
+      "base_sha": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+      "fixed_sha": "69dbc3392928afe1cc892a387bf0e721522f21c2",
+      "number": 1322
+    },
+    {
+      "base_sha": "a4e162b0ae81863dbd06843d71966ebda6270b89",
+      "fixed_sha": "745d91d9c7f01080a4aa572797846fbdd3aad25c",
+      "number": 1338
+    },
+    {
+      "base_sha": "20c4ee5c63f8f8c35a37aee3b69d95cd2450c09a",
+      "fixed_sha": "08dca284ba5446a026afdc34067b658f9da989eb",
+      "number": 1342
+    },
+    {
+      "base_sha": "08dca284ba5446a026afdc34067b658f9da989eb",
+      "fixed_sha": "f42daddf205f335fea6e200dad46049f33e71221",
+      "number": 1345
+    },
+    {
+      "base_sha": "b5cbdc3cf01246f15f3f491c33072919acf22bec",
+      "fixed_sha": "89a867c5191f53519d1823f595bc3081247fa256",
+      "number": 1359
+    }
+  ],
+  "repo": "more-itertools/more-itertools"
+}
