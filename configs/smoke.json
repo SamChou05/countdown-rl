@@ -1,0 +1,5 @@
+{
+  "seed": 7, "train_size": 24, "val_size": 2, "probe_size": 2,
+  "test_size": 0, "hard_size": 0, "sft_steps": 4, "grpo_steps": 12,
+  "eval_k": 4, "save_every": 4, "validate_every": 6
+}

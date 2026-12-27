@@ -1,0 +1,5 @@
+{
+  "seed": 7, "val_size": 64, "probe_size": 24, "test_size": 0, "hard_size": 0,
+  "sft_steps": 150, "grpo_steps": 300, "save_every": 25, "validate_every": 100,
+  "eval_k": 4, "group_size": 8, "inner_steps": 2, "sft_lr": 0.0001, "grpo_lr": 0.00001
+}
