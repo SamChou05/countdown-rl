@@ -27,3 +27,12 @@ Use each starting adapter for its two GRPO branches with fresh Adam states. Each
 4. Check the cost on three-number accuracy. A wider training distribution replaces some triple examples and can change both accuracy and answer length.
 
 Use all fully completed seeds in the original order. Do not select seeds or checkpoints by observed score. Report any unfinished runs. The mixed arms test generalization to unseen puzzles of a familiar length. Only the original triple-only arms test transfer to an unseen length.
+
+## Run the study
+
+These commands require all five completed main runs, including their SFT adapters. The trailing slash selects directories. The first command supports `--deadline` and checkpoint resume. It writes only in `runs/mixture`. The second command re-grades each model's answers and prints paired comparisons.
+
+```bash
+uv run --locked python -m countdown.mixture runs/main/seed-*/ --n-quads 300 --out runs/mixture
+uv run --locked python -m countdown.mixture_report runs/main/seed-*/ --out runs/mixture > runs/mixture/summary.md
+```
