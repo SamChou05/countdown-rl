@@ -245,3 +245,25 @@ def test_symlink_to_identical_content_is_rejected(task, pr, suite):
     with pytest.raises(ValueError, match="symlink"):
         tasks.evaluate(task, PATCH)
     assert not suite.calls
+
+
+def test_pinned_test_profile_carried_into_grading(tmp_path, pr, monkeypatch):
+    from prlab import pytest_runner
+
+    seen = []
+
+    def run(root, *, exclude, paths):
+        seen.append((paths, exclude))
+        if (root / TEST).read_text() == ORIGINAL:
+            return BASE
+        return RED if (root / SOURCE).read_text() == OLD else GREEN
+
+    monkeypatch.setattr(pytest_runner, "run_suite", run)
+    task = tmp_path / "pytest"
+    meta = tasks.qualify(pr, task, profile="pytest", paths=(TEST,), source_dir="src")
+    assert meta["image"] == pytest_runner.IMAGE
+    assert meta["paths"] == [TEST] and meta["source_dir"] == "src"
+    assert tasks.evaluate(task, PATCH).passed
+    assert seen == [((TEST,), ())] * 6
+    with pytest.raises(ValueError):
+        tasks.qualify(pr, task)

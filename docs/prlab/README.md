@@ -1,5 +1,7 @@
 # Train a coding model on real pull requests
 
+[Phase 2 · Multi-repository verification](phase2.md) covers SQLGlot, packaging and more-itertools. [The inventory](inventory.json) records revisions and test coverage for every verified task.
+
 [PR #1153](https://github.com/more-itertools/more-itertools/pull/1153) fixed a small but useful bug. Reversing an empty numeric range raised an exception. Can a model repair the old implementation using only a bug report and the original function?
 
 On this Mac, Qwen sampled four attempts. Three repeated the old implementation. One caught the indexing error and returned an empty iterator. The accepted patch passed all 877 checks in the updated suite and all 876 original checks in our test profile. We used the different outcomes to update the model.
@@ -52,7 +54,7 @@ uv run python -m prlab show 1193
 uv run python -m prlab grade 1193 --patch path/to/your.patch
 ```
 
-Discovery lists links for human review and runs no PR code. For another public project add `--repo owner/repo --package package_name` to the discovery, mining, inspection, generation and grading commands. Start with a small, trusted Python library that imports from a top-level package and supports standard-library unittest discovery under `tests/`. The pilot training commands target more-itertools. Supporting repositories with dependencies, build steps, non-Python fixtures, a src layout, or pytest-only tests needs a different project profile.
+Discovery lists links for human review and runs no PR code. For another public project add `--repo owner/repo --package package_name` to the discovery, mining, inspection, generation and grading commands. Start with a small, trusted Python library that imports from a top-level package and supports standard-library unittest discovery under `tests/`. The pilot training commands target more-itertools. Phase 2 adds a separate profile for selected pytest files and packages under src/. Projects with build steps or non-Python fixtures still need additional support.
 
 1. [Mine](../../prlab/miner.py) a merged PR. Record the merge commit and its first parent. Compare Python changes across the PR, commit, and pinned snapshots. Download only bounded public archives and extract regular Python files from the package and tests.
 2. [Qualify](../../prlab/tasks.py) the pair in disposable containers. The old code must pass the old suite and fail at least one test in the updated suite. The merged implementation must pass both. Check discovery and skip lists to catch missing tests.

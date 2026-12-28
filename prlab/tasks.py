@@ -37,7 +37,24 @@ def source(root: Path, package: str) -> dict[str, str]:
     }
 
 
-def _suite(files: dict[str, str], tests: Path, exclude: tuple[str, ...]) -> runner.Result:
+def _engine(profile):
+    if profile == "unittest":
+        return runner
+    if profile == "pytest":
+        from . import pytest_runner
+
+        return pytest_runner
+    raise ValueError("unknown test profile")
+
+
+def _suite(
+    files: dict[str, str],
+    tests: Path,
+    exclude: tuple[str, ...],
+    *,
+    profile: str = "unittest",
+    paths: tuple[str, ...] = (),
+) -> runner.Result:
     with tempfile.TemporaryDirectory() as d:
         root = Path(d)
         for name, body in files.items():
@@ -47,7 +64,7 @@ def _suite(files: dict[str, str], tests: Path, exclude: tuple[str, ...]) -> runn
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(body)
         shutil.copytree(tests, root / "tests", symlinks=True)
-        return runner.run_suite(root, exclude=exclude)
+        return _engine(profile).run_suite(root, exclude=exclude, paths=paths)
 
 
 def _complete(result: runner.Result, expected: dict) -> bool:
@@ -90,8 +107,17 @@ def verified(task: Path) -> dict:
     return meta
 
 
-def qualify(pr, target: Path) -> dict:
+def qualify(
+    pr,
+    target: Path,
+    *,
+    profile: str = "unittest",
+    paths: tuple[str, ...] = (),
+    source_dir: str = "",
+) -> dict:
     """Run the 2x2 matrix of old/new production code and old/new tests."""
+    engine = _engine(profile)
+    options = {"profile": profile, "paths": paths}
     exclude = STRESS if pr.repo == "more-itertools/more-itertools" else ()
     if target.exists():
         meta = verified(target)
@@ -99,6 +125,9 @@ def qualify(pr, target: Path) -> dict:
             meta["base_sha"],
             meta["fixed_sha"],
             meta["image"],
+            meta.get("profile", "unittest"),
+            meta.get("paths", []),
+            meta.get("source_dir", ""),
             meta["repo"],
             meta["number"],
             meta["package"],
@@ -106,7 +135,10 @@ def qualify(pr, target: Path) -> dict:
         ) != (
             pr.base_sha,
             pr.fixed_sha,
-            runner.IMAGE,
+            engine.IMAGE,
+            profile,
+            list(paths),
+            source_dir,
             pr.repo,
             pr.number,
             pr.package,
@@ -117,11 +149,11 @@ def qualify(pr, target: Path) -> dict:
     old, new = (source(p, pr.package) for p in (pr.base, pr.fixed))
     if not old or old.keys() != new.keys() or old == new:
         raise Rejected("need a change to existing Python source files")
-    before = _suite(old, pr.base / "tests", exclude)
+    before = _suite(old, pr.base / "tests", exclude, **options)
     _check(before)
     if not before.passed:
         raise Rejected(f"original suite fails: {before.failures[:2]}")
-    red = _suite(old, pr.fixed / "tests", exclude)
+    red = _suite(old, pr.fixed / "tests", exclude, **options)
     _check(red)
     if (
         red.status != "fail"
@@ -129,13 +161,13 @@ def qualify(pr, target: Path) -> dict:
         or any("_FailedTest" in name for name in red.failures)
     ):
         raise Rejected("no reproduced regression or tests could not be imported")
-    green = _suite(new, pr.fixed / "tests", exclude)
+    green = _suite(new, pr.fixed / "tests", exclude, **options)
     _check(green)
     if not green.passed or not set(red.failures) <= set(green.ids) - set(green.skipped):
         raise Rejected("reference does not pass the failing tests")
     if Counter(red.ids) != Counter(green.ids) or Counter(red.skipped) != Counter(green.skipped):
         raise Rejected("test discovery or skips changed between revisions")
-    compatibility = _suite(new, pr.base / "tests", exclude)
+    compatibility = _suite(new, pr.base / "tests", exclude, **options)
     _check(compatibility)
     if not _complete(compatibility, _summary(before)):
         raise Rejected("reference fails compatibility with original tests")
@@ -154,7 +186,10 @@ def qualify(pr, target: Path) -> dict:
         )
     }
     meta.update(
-        image=runner.IMAGE,
+        image=engine.IMAGE,
+        profile=profile,
+        paths=list(paths),
+        source_dir=source_dir,
         exclude=list(exclude),
         original=_summary(before),
         regression=_summary(red),
@@ -187,7 +222,8 @@ class Grade:
 def evaluate(task: Path, patch: str) -> Grade:
     """Re-run tests on a disposable copy for every new candidate. Fail closed."""
     meta = verified(task)
-    if meta["image"] != runner.IMAGE:
+    profile = meta.get("profile", "unittest")
+    if meta["image"] != _engine(profile).IMAGE:
         raise RuntimeError("requalify task with the current image")
     files = source(task / "public", meta["package"])
     try:
@@ -195,7 +231,13 @@ def evaluate(task: Path, patch: str) -> Grade:
     except ValueError as err:
         return Grade(False, f"invalid patch: {err}")
     for name in ("regression", "original"):
-        result = _suite(candidate, task / name, tuple(meta["exclude"]))
+        result = _suite(
+            candidate,
+            task / name,
+            tuple(meta["exclude"]),
+            profile=profile,
+            paths=tuple(meta.get("paths", ())),
+        )
         if result.status == "timeout":
             return Grade(False, f"{name} timed out")
         _check(result)
@@ -211,6 +253,7 @@ def fingerprint(task: Path, patch: str) -> str:
         Path(__file__),
         Path(runner.__file__),
         Path(__file__).with_name("patches.py"),
+        Path(__file__).with_name("pytest_runner.py"),
         *sorted(task.rglob("*")),
     ]:
         if path.is_file():

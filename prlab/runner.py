@@ -4,6 +4,7 @@ The snapshot and the reporter share a Python interpreter. This is for curated
 projects, not for verifying the honesty of arbitrary submissions.
 """
 
+import base64
 import json
 import os
 import re
@@ -14,12 +15,14 @@ import subprocess
 import tempfile
 import time
 import uuid
+import zlib
 from dataclasses import dataclass
 from pathlib import Path
 
 # Official python:3.12-slim. Pull separately, never as part of grading.
 IMAGE = "python@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76"
 _MAX_BYTES = 1024 * 1024  # Combined output, including the machine-readable report.
+_MAX_REPORT = 8 * _MAX_BYTES  # Decoded node IDs for large parametrized pytest suites.
 _DIAGNOSTICS = 8192
 
 # Load the reporter before adding the snapshot to sys.path. Merge the output
@@ -27,7 +30,7 @@ _DIAGNOSTICS = 8192
 _HARNESS = r"""
 import json, os, sys, unittest
 os.dup2(1, 2)
-sys.path.insert(0, "/suite")
+sys.path[:0] = ["/suite", "/suite/src"]
 
 class TrackedResult(unittest.TextTestResult):
     ids = []
@@ -48,9 +51,24 @@ def failure_id(test):
     parent = getattr(test, "test_case", None)
     return parent.id() if isinstance(parent, unittest.TestCase) else test.id()
 
-suite = unittest.defaultTestLoader.discover("tests", pattern=sys.argv[1])
-if sys.argv[2:]:
-    suite = unittest.TestSuite(included(suite, set(sys.argv[2:])))
+pattern, paths = json.loads(sys.argv[1])
+exclude = set(sys.argv[2:])
+if paths:
+    modules = [path[:-3].replace("/", ".") for path in paths]
+    if os.path.isfile("tests/__init__.py"):
+        # Discovery normally gives these tests IDs relative to tests/.
+        exclude |= {"tests." + name for name in exclude}
+    else:
+        sys.path.insert(0, "/suite/tests")
+        modules = [name.removeprefix("tests.") for name in modules]
+    suite = unittest.defaultTestLoader.loadTestsFromNames(modules)
+    if unittest.defaultTestLoader.errors:
+        print(*unittest.defaultTestLoader.errors, sep="\n")
+        sys.exit(2)
+else:
+    suite = unittest.defaultTestLoader.discover("tests", pattern=pattern)
+if exclude:
+    suite = unittest.TestSuite(included(suite, exclude))
 result = unittest.TextTestRunner(verbosity=0, resultclass=TrackedResult).run(suite)
 failed = [failure_id(test) for test, _ in result.failures + result.errors]
 failed.extend(test.id() for test in result.unexpectedSuccesses)
@@ -108,7 +126,15 @@ def _stage(root: Path, dest: Path) -> None:
             raise ValueError(f"Expected a regular Python source file: {src.name}")
 
 
-def _command(name: str, dest: Path, pattern: str, exclude: tuple[str, ...]) -> list[str]:
+def _command(
+    name: str,
+    dest: Path,
+    selection: str,
+    exclude: tuple[str, ...],
+    *,
+    image: str = IMAGE,
+    harness: str = _HARNESS,
+) -> list[str]:
     return [
         "docker",
         "run",
@@ -131,7 +157,7 @@ def _command(name: str, dest: Path, pattern: str, exclude: tuple[str, ...]) -> l
         "--tmpfs=/tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777",
         f"--mount=type=bind,src={dest},dst=/suite,readonly,bind-recursive=disabled",
         "--workdir=/suite",
-        IMAGE,
+        image,
         # Clear even proxy variables Docker might inject from the client config.
         "/usr/bin/env",
         "-i",
@@ -141,8 +167,8 @@ def _command(name: str, dest: Path, pattern: str, exclude: tuple[str, ...]) -> l
         "/usr/local/bin/python",
         "-IBSu",
         "-c",
-        _HARNESS,
-        pattern,
+        harness,
+        selection,
         *exclude,
     ]
 
@@ -155,6 +181,14 @@ def _diagnostics(data: bytes) -> str:
 def _parse(code: int, data: bytes) -> Result:
     logs, marker, report = data.rpartition(b"\nPRLAB_RESULT=")
     try:
+        if not marker:
+            raise ValueError
+        if report.startswith(b"zlib:"):
+            compressed = base64.b64decode(report[5:].rstrip(), validate=True)
+            decoder = zlib.decompressobj()
+            report = decoder.decompress(compressed, _MAX_REPORT)
+            if not decoder.eof or decoder.unused_data:
+                raise ValueError
         groups = json.loads(report)
         if (
             not isinstance(groups, list)
@@ -168,7 +202,7 @@ def _parse(code: int, data: bytes) -> Result:
         ids, failures, skipped = map(tuple, groups)
         if code != int(bool(failures)):
             raise ValueError
-    except (ValueError, RecursionError):
+    except (ValueError, RecursionError, zlib.error):
         detail = _diagnostics(logs if marker else data)
         return Result("error", output=f"Invalid or missing report (exit {code})\n{detail}")
     output = _diagnostics(logs)
@@ -177,13 +211,21 @@ def _parse(code: int, data: bytes) -> Result:
     return Result("fail" if failures else "pass", ids, failures, skipped, output)
 
 
-def _execute(dest: Path, pattern: str, timeout: int, exclude: tuple[str, ...]) -> Result:
+def _execute(
+    dest: Path,
+    selection: str,
+    timeout: int,
+    exclude: tuple[str, ...],
+    *,
+    image: str = IMAGE,
+    harness: str = _HARNESS,
+) -> Result:
     name = f"prlab-{uuid.uuid4().hex}"
     deadline = time.monotonic() + timeout
     data = bytearray()
     with (
         subprocess.Popen(
-            _command(name, dest, pattern, exclude),
+            _command(name, dest, selection, exclude, image=image, harness=harness),
             stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
@@ -219,20 +261,57 @@ def _execute(dest: Path, pattern: str, timeout: int, exclude: tuple[str, ...]) -
                 )
 
 
-def run_suite(
-    root: Path, *, timeout: int = 60, pattern: str = "test*.py", exclude: tuple[str, ...] = ()
+def _run_snapshot(
+    root: Path,
+    *,
+    timeout: int,
+    pattern: str,
+    exclude: tuple[str, ...],
+    paths: tuple[str, ...],
+    image: str,
+    harness: str,
 ) -> Result:
-    """Discover tests/ in a reviewed .py-only snapshot, omitting exact IDs in exclude."""
+    """Stage a Python-only snapshot for one of the fixed test profiles."""
     if type(timeout) is not int or timeout < 1:
         raise ValueError("timeout must be a positive integer")
-    if not re.fullmatch(r"[\w*?-]+\.py", pattern):
-        raise ValueError("Expected a Python filename pattern")
     try:
         with tempfile.TemporaryDirectory(prefix="prlab-") as directory:
             dest = Path(directory).resolve() / "suite"
             _stage(root, dest)
             if not (dest / "tests").is_dir():
                 raise ValueError("Snapshot is missing tests/")
-            return _execute(dest, pattern, timeout, exclude)
+            for name in paths:
+                if (
+                    not isinstance(name, str)
+                    or not re.fullmatch(r"tests/(?:[a-zA-Z_]\w*/)*[a-zA-Z_]\w*\.py", name, re.ASCII)
+                    or not (dest / name).is_file()
+                ):
+                    raise ValueError(f"Expected an exact Python file under tests/: {name!r}")
+            if len(set(paths)) != len(paths):
+                raise ValueError("Duplicate test paths")
+            selection = json.dumps([pattern, paths])
+            return _execute(dest, selection, timeout, exclude, image=image, harness=harness)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         return Result("error", output=str(exc))
+
+
+def run_suite(
+    root: Path,
+    *,
+    timeout: int = 60,
+    pattern: str = "test*.py",
+    exclude: tuple[str, ...] = (),
+    paths: tuple[str, ...] = (),
+) -> Result:
+    """Discover tests/ or load selected files, omitting exact test IDs in exclude."""
+    if not re.fullmatch(r"[\w*?-]+\.py", pattern):
+        raise ValueError("Expected a Python filename pattern")
+    return _run_snapshot(
+        root,
+        timeout=timeout,
+        pattern=pattern,
+        exclude=exclude,
+        paths=paths,
+        image=IMAGE,
+        harness=_HARNESS,
+    )
